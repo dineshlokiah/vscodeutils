@@ -1,0 +1,188 @@
+{
+  "name": "devtools-suite",
+  "displayName": "Dev Tools Suite",
+  "description": "10 developer utilities: Base64, JWT Decoder, Formatter, Diff Checker, Query Parser, Regex Tester, SQL Formatter, Token Expiry, Certificate Inspector, YAML Linter",
+  "version": "1.0.0",
+  "publisher": "dinesh-lokiah",
+  "author": "Dinesh Lokiah",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dinesh-lokiah/devtools-vscode-extension"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "devtools",
+    "base64",
+    "jwt",
+    "formatter",
+    "diff",
+    "regex",
+    "sql",
+    "yaml"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devtools-sidebar",
+          "title": "Dev Tools",
+          "icon": "$(tools)"
+        }
+      ]
+    },
+    "views": {
+      "devtools-sidebar": [
+        {
+          "id": "devtools.toolList",
+          "name": "Tools",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devtools.base64",
+        "title": "Dev Tools: Open Base64 Encoder/Decoder"
+      },
+      {
+        "command": "devtools.jwtDecoder",
+        "title": "Dev Tools: Open JWT Decoder"
+      },
+      {
+        "command": "devtools.formatter",
+        "title": "Dev Tools: Open Formatter"
+      },
+      {
+        "command": "devtools.diffChecker",
+        "title": "Dev Tools: Open Diff Checker"
+      },
+      {
+        "command": "devtools.queryParser",
+        "title": "Dev Tools: Open Query Parser (JQ)"
+      },
+      {
+        "command": "devtools.regexTester",
+        "title": "Dev Tools: Open Regex Tester"
+      },
+      {
+        "command": "devtools.sqlFormatter",
+        "title": "Dev Tools: Open SQL Formatter"
+      },
+      {
+        "command": "devtools.tokenExpiry",
+        "title": "Dev Tools: Open Token Expiry Calculator"
+      },
+      {
+        "command": "devtools.certInspector",
+        "title": "Dev Tools: Open Certificate Inspector"
+      },
+      {
+        "command": "devtools.yamlLinter",
+        "title": "Dev Tools: Open YAML Linter & Converter"
+      },
+      {
+        "command": "devtools.openHub",
+        "title": "Dev Tools: Open Hub"
+      },
+      {
+        "command": "devtools.ctx.diffAddLeft",
+        "title": "Diff Checker: Add to Left"
+      },
+      {
+        "command": "devtools.ctx.diffAddRight",
+        "title": "Diff Checker: Add to Right"
+      },
+      {
+        "command": "devtools.ctx.diffCompare",
+        "title": "Diff Checker: Compare Files"
+      },
+      {
+        "command": "devtools.ctx.inspectCert",
+        "title": "Inspect Certificate"
+      },
+      {
+        "command": "devtools.ctx.decodeJwt",
+        "title": "Decode JWT"
+      },
+      {
+        "command": "devtools.ctx.openFormatter",
+        "title": "Open in Formatter"
+      },
+      {
+        "command": "devtools.ctx.openBase64",
+        "title": "Open in Base64 Encoder"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "devtools.ctx.diffAddLeft",
+          "when": "resourceScheme == file && devtools.diffSide != right",
+          "group": "devtools@1"
+        },
+        {
+          "command": "devtools.ctx.diffAddRight",
+          "when": "resourceScheme == file && devtools.diffSide == right",
+          "group": "devtools@2"
+        },
+        {
+          "command": "devtools.ctx.diffCompare",
+          "when": "resourceScheme == file && listMultiSelection",
+          "group": "devtools@3"
+        },
+        {
+          "command": "devtools.ctx.inspectCert",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(pem|crt|cer|cert)$/",
+          "group": "devtools@4"
+        },
+        {
+          "command": "devtools.ctx.decodeJwt",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(jwt|token|json)$/",
+          "group": "devtools@5"
+        },
+        {
+          "command": "devtools.ctx.openFormatter",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(json|xml|yaml|yml|txt)$/",
+          "group": "devtools@6"
+        },
+        {
+          "command": "devtools.ctx.openBase64",
+          "when": "resourceScheme == file",
+          "group": "devtools@7"
+        }
+      ]
+    },
+    "activationEvents": [
+      "onCommand:devtools.base64",
+      "onCommand:devtools.jwtDecoder",
+      "onCommand:devtools.formatter",
+      "onCommand:devtools.diffChecker",
+      "onCommand:devtools.queryParser",
+      "onCommand:devtools.regexTester",
+      "onCommand:devtools.sqlFormatter",
+      "onCommand:devtools.tokenExpiry",
+      "onCommand:devtools.certInspector",
+      "onCommand:devtools.yamlLinter",
+      "onView:devtools.toolList"
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build:webview": "npm run build --prefix webview-ui",
+    "package": "npm run build:webview && node_modules/.bin/tsc -p ./ && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.0.0"
+  }
+}

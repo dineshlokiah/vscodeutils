@@ -1,0 +1,13 @@
+.vscode/**
+.gitignore
+node_modules/**
+webview-ui/node_modules/**
+webview-ui/src/**
+webview-ui/index.html
+webview-ui/vite.config.ts
+webview-ui/tsconfig*.json
+src/**
+panels/**
+tsconfig.json
+**/*.map
+**/.DS_Store
