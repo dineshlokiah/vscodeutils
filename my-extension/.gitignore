@@ -6,8 +6,7 @@ webview-ui/node_modules/
 out/
 webview-ui/dist/
 
-# Packaged extension
-*.vsix
+
 
 # TypeScript cache
 *.tsbuildinfo
